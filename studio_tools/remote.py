@@ -146,20 +146,9 @@ def compose_model(config, release):
         port = urllib.parse.urlsplit(config["url"]).port
         service["ports"] = [f"127.0.0.1:{port}:8000"]
     else:
-        hostname = urllib.parse.urlsplit(config["url"]).hostname
-        router = ROUTER
-        labels.update(
-            {
-                "traefik.enable": "true",
-                "traefik.docker.network": config["network"],
-                f"traefik.http.routers.{router}.rule": f"Host(`{hostname}`)",
-                f"traefik.http.routers.{router}.entrypoints": "websecure",
-                f"traefik.http.routers.{router}.service": router,
-                f"traefik.http.services.{router}.loadbalancer.server.port": "8000",
-            }
-        )
-        service["networks"] = ["hosting"]
-        model["networks"] = {"hosting": {"external": True, "name": config["network"]}}
+        # The host's existing Caddy process owns HTTPS and routes to this
+        # loopback-only port; Docker must not publish the calculator publicly.
+        service["ports"] = ["127.0.0.1:${HOSTED_PORT:-8090}:8000"]
     return model
 
 

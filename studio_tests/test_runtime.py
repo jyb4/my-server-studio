@@ -123,16 +123,16 @@ def test_plan_is_read_only_and_local_preview_has_no_public_route(monkeypatch):
     assert "networks" not in result["compose"]
 
 
-def test_hosted_plan_uses_one_existing_network_without_second_proxy():
+def test_hosted_plan_binds_only_to_the_host_caddy_loopback_port():
     result = runtime.plan(HOSTED)
     assert set(result["compose"]["services"]) == {"calculator"}
     service = result["compose"]["services"]["calculator"]
-    assert "ports" not in service
+    assert service["ports"] == ["127.0.0.1:${HOSTED_PORT:-8090}:8000"]
     assert service["read_only"] and service["cap_drop"] == ["ALL"]
     assert service["user"] == "10001:10001"
     assert service["security_opt"] == ["no-new-privileges:true"]
-    assert result["compose"]["networks"]["hosting"] == {"external": True, "name": "web"}
-    assert not any(key.endswith(".tls") for key in service["labels"])
+    assert "networks" not in result["compose"]
+    assert not any(key.startswith("traefik.") for key in service["labels"])
 
 
 def test_unknown_studio_project_is_not_replaced(monkeypatch, tmp_path):
