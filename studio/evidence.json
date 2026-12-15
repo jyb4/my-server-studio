@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "mode": "hosted",
+  "url": "https://jybdeployment.com",
+  "project": "is373-studio-calculator",
+  "provenance": "launched",
+  "new_launch": true,
+  "expected": {
+    "image": "docker.io/kaw393939/is373_ci_cd@sha256:aec414c990a5de6ed74c9e8dcb105b78f6358c03a8cea70a9d40dcda51c3a8fa",
+    "commit": "4600202bad42da0c5ffb11d83ce8364671293d3d"
+  },
+  "actual": {
+    "environment": "production",
+    "commit": "4600202bad42da0c5ffb11d83ce8364671293d3d"
+  },
+  "checks": {
+    "health_identity": "passed",
+    "positive_multiply": {"status": 200, "result": 42},
+    "negative_division_by_zero": {"status": 400},
+    "negative_numeric_string": {"status": 422},
+    "trusted_public_https": true
+  },
+  "preservation": {
+    "qa_jybdeployment_com": 200,
+    "watchvault_jybdeployment_com": 200
+  },
+  "limitations": [
+    "The workspace Python launcher was unavailable, so local Black, Pylint, pytest, and browser checks were not run.",
+    "The API checks do not prove every possible behavior or a whole-server security review."
+  ]
+}

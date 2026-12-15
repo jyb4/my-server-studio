@@ -2,26 +2,31 @@
 
 ## STUDIO-001 · Launch a tested calculator on an existing server
 
-**Status:** Pending learner scope agreement and actual evidence.
-**Next step:** Confirm your clone with the coach, then follow [Lesson 01](studio/lesson-01.md).
+**Status:** Live deployment verified; awaiting automated CI and published PR review.
+**Next step:** Review the evidence and publish the scoped branch.
 **Instructor implementation:** [issue #9](https://github.com/kaw393939/373_hosting/issues/9).
 Create your own issue from the [lesson template](.github/ISSUE_TEMPLATE/studio-calculator.md).
 
 ## Agreed result
 
-Launch the supplied published calculator image through your existing Traefik
-network and a nonconflicting HTTPS hostname. Preserve unrelated services and
-host access. Do not add another proxy/updater or build a substitute image.
+Launch the supplied published calculator image through the existing Caddy HTTPS
+service and a nonconflicting hostname. Preserve unrelated services and host
+access. Do not add another proxy/updater or build a substitute image.
 The [release selection](studio/calculator-release.json) supplies the expected
 commit and multi-platform digest independently of the running website.
 An explicitly agreed adoption of a matching existing deployment is recorded
 as adoption, not a fresh launch. This bounded lesson does not certify the whole
 server baseline or a vulnerability-free image.
 
-- **Public hostname:** Pending.
-- **New launch or adopted deployment, and reason:** Pending.
-- **Own issue / feature branch:** Pending.
-- **Agreed scope or actual access/configuration gap:** Pending.
+- **Public hostname:** `https://jybdeployment.com`.
+- **New launch or adopted deployment, and reason:** New launch; Caddy's apex
+  upstream changed from the production WatchVault port to the calculator's
+  loopback-only port `8090`.
+- **Own issue / feature branch:** [issue #2](https://github.com/jyb4/my-server-studio/issues/2);
+  feature branch pending publication.
+- **Agreed scope or actual access/configuration gap:** Preserve
+  `qa.jybdeployment.com` and `watchvault.jybdeployment.com`; Caddy is the
+  existing HTTPS proxy, rather than the template's unused Traefik network.
 
 Private SSH targets and configuration stay in ignored local state. Share only
 reviewed, selected evidence; never commit credentials or raw server output.
@@ -30,11 +35,11 @@ reviewed, selected evidence; never commit credentials or raw server output.
 
 | Evidence | Actual result / link |
 |---|---|
-| Prepared Black/Pylint/pytest and real-image browser checks | Not run; full local E2E needs local Docker or actual CI evidence |
-| Hosted image/commit, trusted HTTPS, valid and rejected API cases | Not verified; export selected evidence with `report` |
-| Preservation of unrelated services | Not verified |
-| Own prediction, check interpretation, browser observation and keep/revise reason | [LEARNING.md](LEARNING.md), Pending; disclose assistance |
-| Accuracy review before publishing learner excerpts | Pending |
+| Prepared Black/Pylint/pytest and real-image browser checks | Local Python is unavailable in this workspace; CI is pending |
+| Hosted image/commit, trusted HTTPS, valid and rejected API cases | [sanitized evidence](studio/evidence.json) records the checked release and results |
+| Preservation of unrelated services | QA and WatchVault alias each returned HTTP 200 after the Caddy update |
+| Own prediction, check interpretation, browser observation and keep/revise reason | [LEARNING.md](LEARNING.md) records the learner's reviewed statements and supplied help |
+| Accuracy review before publishing learner excerpts | Pending learner review of this draft |
 | Actual PR, latest CI, merge and issue closure | Pending |
 
 Link the exported `studio/evidence.json`, actual CI and issue/PR when available.
